@@ -1,0 +1,46 @@
+# 每天在 GitHub 的主機上登入課輔系統並更新 sync/latest.json（電腦不用開）。
+# 需要兩個 Secrets：PCCU_ID（學號）、PCCU_PASSWORD（密碼）。沒設定時會直接略過。
+name: 課輔雲端爬蟲
+on:
+  schedule:            # UTC；台北時間 18:17，以及 19:47 備援（當天已成功就略過）
+    - cron: "17 10 * * *"
+    - cron: "47 11 * * *"
+  workflow_dispatch:   # 也可以手動執行
+permissions:
+  contents: write
+concurrency:
+  group: cloud-crawl
+jobs:
+  crawl:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 準備工具
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" -q install playwright==1.55.0
+          "$RUNNER_TEMP/v/bin/playwright" install --with-deps chromium > /dev/null
+          g++ -std=c++17 -O2 server-cpp/pccu_parser.cpp -o "$RUNNER_TEMP/pccu_parser"
+      - name: 登入並抓取
+        env:
+          PCCU_ID: ${{ secrets.PCCU_ID }}
+          PCCU_PASSWORD: ${{ secrets.PCCU_PASSWORD }}
+          SKIP: ${{ github.event_name == 'schedule' && '--skip-if-done' || '' }}
+        run: |
+          "$RUNNER_TEMP/v/bin/python" crawler/cloud_crawl.py --parser "$RUNNER_TEMP/pccu_parser" $SKIP
+      - name: 存回 repo
+        if: always()
+        run: |
+          git add sync
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "同步課輔資料（$(date +%F) 雲端爬蟲）"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

@@ -115,3 +115,12 @@ schtasks /create /sc daily /st 07:00 /tn "課輔提醒爬蟲" /tr "python C:\路
 - 以上是 115-1 的頁面；學校改版時規則可能要調整。`crawl-report.txt` 出現大量「無法判斷」時，用 `--dump` 存下頁面協助調整。
 - 公告只會讀首頁「最新公告」列出的幾則（目前是 5 則）。
 - 使用前請確認學校對自動化存取的規定；只用來讀取你自己的資料。
+
+## 雲端爬蟲（電腦不用開）
+
+`.github/workflows/cloud-crawl.yml` 每天在 GitHub 的主機上執行 `cloud_crawl.py`，更新 `sync/latest.json`。
+
+1. repo 的 Settings → Secrets and variables → Actions → New repository secret，新增 `PCCU_ID`（學號）與 `PCCU_PASSWORD`（密碼）。
+2. Actions → 課輔雲端爬蟲 → Run workflow 試跑一次。結果記在 `sync/status.json`。
+
+停用：刪除這兩個 Secrets，或在 Actions 頁面停用這個 workflow。測試：`python3 tests/cloud_crawl_e2e.py`。
