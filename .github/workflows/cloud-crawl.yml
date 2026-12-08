@@ -13,7 +13,7 @@ concurrency:
 jobs:
   crawl:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # 與下方 playwright 版本相容，升級時要一起改
     timeout-minutes: 20
     env:
       TZ: Asia/Taipei
