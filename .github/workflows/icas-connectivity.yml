@@ -1,0 +1,44 @@
+# 只檢查 GitHub 的主機能不能打開課輔系統的登入畫面；不登入、不使用任何帳號密碼。
+name: 課輔連線測試
+on:
+  push:
+    branches: [icas-connectivity-test]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: HTTP 連線
+        run: |
+          curl -sS -L -o /dev/null --max-time 30 --retry 2 \
+            -w 'http=%{http_code} ip=%{remote_ip} time=%{time_total}s size=%{size_download}\n' \
+            https://icas.pccu.edu.tw/cfp/ || echo "curl failed: $?"
+      - name: 用瀏覽器打開登入畫面
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" -q install playwright
+          "$RUNNER_TEMP/v/bin/playwright" install --with-deps chromium > /dev/null
+          cat > "$RUNNER_TEMP/probe.py" <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              page = b.new_context(locale="zh-TW", viewport={"width": 1280, "height": 900}).new_page()
+              page.on("dialog", lambda d: d.dismiss())
+              r = page.goto("https://icas.pccu.edu.tw/cfp/", wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(2500)
+              print("status", r.status, "title", page.title(), "url", page.url)
+              link = page.locator('a[onclick*="CallLogin(true)"]')
+              if link.count():
+                  link.first.click()
+              else:
+                  page.evaluate("() => CallLogin(true)")
+              page.wait_for_selector("#LoginID", state="visible", timeout=20000)
+              for s in ("#LoginID", "#LoginPass", "#SubmitBtn"):
+                  print(s, page.locator(s).count())
+              print("captcha-like elements", page.locator('[id*="captcha" i], [class*="captcha" i], iframe[src*="captcha"]').count())
+              print("LOGIN FORM OK")
+              b.close()
+          PY
+          "$RUNNER_TEMP/v/bin/python" "$RUNNER_TEMP/probe.py"
