@@ -105,7 +105,8 @@ def main() -> int:
         try:
             with open(os.devnull, "w", encoding="utf-8") as null, contextlib.redirect_stdout(null):
                 code = auto_crawl.run(args, (uid, pw), auto_crawl.Log(data))
-        except Exception:
+        except Exception as e:
+            print(f"{diagnose(data, (pw, uid))}（{type(e).__name__}）")
             return fail("crawl_failed")
         if code != auto_crawl.EXIT_OK:
             print(diagnose(data, (pw, uid)))
@@ -113,6 +114,7 @@ def main() -> int:
 
         crawl = read(data / "crawl.json")
         if not crawl.get("loggedIn") or not crawl.get("courses"):
+            print(f"{diagnose(data, (pw, uid))}｜已登入：{bool(crawl.get('loggedIn'))}，課程數：{len(crawl.get('courses', []))}")
             return fail("crawl_failed")
         if not crawl["rows"] and sum(c["pendingHomework"] for c in crawl["courses"]):
             return fail("page_changed")

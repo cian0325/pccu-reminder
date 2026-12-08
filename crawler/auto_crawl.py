@@ -157,6 +157,16 @@ def ensure_semester(page, want: str, log: Log) -> str:
     return logged_in(page) or shown
 
 
+def wait_for_lists(page, log: Log) -> None:
+    """登入後標題會比課程清單、公告先出現；連線慢時要等它們載入，否則會讀到空的。"""
+    for sel, secs in ((".CListRow a[href*='ccode=']", 40), ('[id^="AnnoItemSN"]', 10)):
+        try:
+            page.wait_for_selector(sel, state="attached", timeout=secs * 1000)
+        except Exception:
+            log(f"等不到 {sel}")
+    page.wait_for_timeout(1500)
+
+
 def crawl(page, log: Log, timeout_s: int = 300) -> dict:
     """在已登入的首頁執行 crawl_in_browser.js（與 Claude 在瀏覽器窗格用的是同一支），等它完成。"""
     js = (HERE / "crawl_in_browser.js").read_text(encoding="utf-8")
@@ -193,6 +203,7 @@ def run(args: argparse.Namespace, creds: tuple[str, str], log: Log) -> int:
             sem = login(page, args.base, *creds, log)
             log(f"已登入（頁面學期 {sem}）")
             sem = ensure_semester(page, args.semester or semester_code(), log)
+            wait_for_lists(page, log)
             result = crawl(page, log)
         except LoginFailed as e:
             log(f"登入失敗：{e}")
