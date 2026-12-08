@@ -65,7 +65,7 @@ def keep_missing(sync: dict, prev: dict, crawl: dict) -> dict:
         sync["report"] += [r for r in prev.get("report", [])
                            if f"（{listed[cc]}）：" in r and r not in sync["report"]]
     sync["report"] += [f"課程清單沒有「{name}」，已先保留上次的作業資料（加退選或頁面變動請確認）"
-                       for name in absent.values()]
+                       for cc, name in absent.items() if any(t["ccode"] == cc for t in sync["tasks"])]
     return sync
 
 
@@ -73,7 +73,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--parser", required=True, help="編譯好的 pccu_parser")
     ap.add_argument("--out-dir", default=str(ROOT / "sync"))
-    ap.add_argument("--skip-if-done", action="store_true", help="今天已成功、或今天登入失敗過就不再執行")
+    ap.add_argument("--skip-if-done", action="store_true", help="2.5 小時內已成功、或今天登入失敗過就不再執行")
     ap.add_argument("--base", default=auto_crawl.DEFAULT_BASE, help=argparse.SUPPRESS)
     ap.add_argument("--semester", help=argparse.SUPPRESS)
     a = ap.parse_args()
@@ -87,10 +87,13 @@ def main() -> int:
         return 0
 
     old = read(status)
-    if a.skip_if_done and old.get("at", "")[:10] == now.date().isoformat() \
-            and (old.get("ok") or old.get("reason") == "login_failed"):   # 登入失敗不重試，避免帳號被鎖
-        print("今天已經執行過，略過。")
-        return 0
+    if a.skip_if_done and old.get("at"):
+        at = dt.datetime.fromisoformat(old["at"])
+        recent_ok = old.get("ok") and now - at < dt.timedelta(hours=2.5)
+        failed_today = old.get("reason") == "login_failed" and at.date() == now.date()   # 不重試，避免帳號被鎖
+        if recent_ok or failed_today:
+            print("剛剛已經成功，或今天登入失敗過，略過。")
+            return 0
 
     def fail(reason: str) -> int:
         auto_crawl.write_json(status, {"ok": False, "at": now.isoformat(timespec="seconds"),

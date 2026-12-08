@@ -40,7 +40,8 @@ ok(r.returncode == 0 and not out.exists(), "沒設定 Secrets → 略過且不�
 out.mkdir()
 lost = {"id": "hw-1", "ccode": "999999", "course": "消失的課", "title": "舊作業", "due": "2026-12-17T23:59", "done": False}
 dropped = {**lost, "id": "hw-2", "ccode": "888888"}
-prev = {"semester": "115-1", "schedule": [{"semester": "115-1", "ccode": "999999", "course": "消失的課"}],
+prev = {"semester": "115-1", "schedule": [{"semester": "115-1", "ccode": "999999", "course": "消失的課"},
+                                                   {"semester": "115-1", "ccode": "777777", "course": "沒作業的課"}],
         "notices": [], "tasks": [lost, dropped], "report": []}
 (out / "latest.json").write_text(json.dumps(prev, ensure_ascii=False), encoding="utf-8")
 
@@ -58,6 +59,7 @@ ok(any(t["title"] == "作業一：串列" and t["due"] == "2026-10-30T23:59" for
 ids = {t["id"] for t in sync["tasks"]}
 ok("hw-1" in ids and "hw-2" not in ids, "課表上的課從清單消失時保留作業；不在課表的不保留")
 ok(sum("消失的課" in x for x in sync["report"]) == 1, "report 提醒課程不見了")
+ok(not any("沒作業的課" in x for x in sync["report"]), "本來就沒有作業的課不提醒")
 run("test-student", "test-only-pw")
 ok(sum("消失的課" in x for x in load("latest.json")["report"]) == 1, "重跑不會重複提醒")
 r = run("test-student", "test-only-pw", "--skip-if-done")

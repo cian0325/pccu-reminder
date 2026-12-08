@@ -2,7 +2,7 @@
 # 需要兩個 Secrets：PCCU_ID（學號）、PCCU_PASSWORD（密碼）。沒設定時會直接略過。
 name: 課輔雲端爬蟲
 on:
-  schedule:            # UTC；台北時間 18:17，以及 19:47 備援（當天已成功就略過）
+  schedule:            # UTC；台北時間 18:17，以及 19:47 備援（第一次成功就略過）
     - cron: "17 10 * * *"
     - cron: "47 11 * * *"
   workflow_dispatch:   # 也可以手動執行
