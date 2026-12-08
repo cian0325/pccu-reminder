@@ -16,6 +16,7 @@ import contextlib
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,19 @@ MESSAGES = {
 
 def read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def diagnose(data: Path, secrets: tuple[str, ...]) -> str:
+    """公開紀錄用的診斷：只有進行到哪一步，以及錯誤第一行的英數字部分（去掉帳密、中文內容與網址）。"""
+    log = data / "last-run.log"
+    text = log.read_text(encoding="utf-8") if log.exists() else ""
+    stage = [k for k in ("登入中", "已登入", "切換學期", "進度：公告", "進度：作業") if k in text]
+    err = (str(read(data / "status.json").get("message", "")).splitlines() or [""])[0]
+    for x in secrets:
+        err = err.replace(x, "***")
+    err = re.sub(r"https?://\S+", "<url>", err)
+    err = re.sub(r"[^\x20-\x7e]+", " ", err).strip()[:200]
+    return f"步驟：{' → '.join(stage) or '開啟首頁'}｜錯誤：{err}"
 
 
 def keep_missing(sync: dict, prev: dict, crawl: dict) -> dict:
@@ -94,6 +108,7 @@ def main() -> int:
         except Exception:
             return fail("crawl_failed")
         if code != auto_crawl.EXIT_OK:
+            print(diagnose(data, (pw, uid)))
             return fail("login_failed" if code == auto_crawl.EXIT_LOGIN_FAILED else "crawl_failed")
 
         crawl = read(data / "crawl.json")
