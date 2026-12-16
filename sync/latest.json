@@ -1,6 +1,6 @@
 {
  "source": "crawler",
- "generatedAt": "2026-12-11T11:26:43+08:00",
+ "generatedAt": "2026-12-16T12:46:53+08:00",
  "semester": "115-1",
  "schedule": [
   {
@@ -175,72 +175,85 @@
  ],
  "notices": [
   {
-   "id": "n407959-2026-12-11-d9ea5e60",
+   "id": "n407957-2026-12-16-36d51602",
    "semester": "115-1",
-   "course": "跨域社會︰生活美學",
-   "ccode": "407959",
-   "title": "12/11生活美學教室調至「恩601」祝福",
-   "postedDate": "2026-12-11",
-   "read": false,
-   "content": "親愛的同學 平安\n由於教室資訊桌故障\n各教室調至「恩601」\n祝福 天天美好\n\n柯老師 祝福",
-   "links": [],
-   "teacher": "柯澍馨",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407959#mainpage"
-  },
-  {
-   "id": "n405193-2026-12-07-95dcc28f",
-   "semester": "115-1",
-   "course": "資料結構",
-   "ccode": "405193",
-   "title": "期末考試",
-   "postedDate": "2026-12-07",
+   "course": "跨域社會︰飲食、食安與健康",
+   "ccode": "407957",
+   "title": "期末測驗事宜",
+   "postedDate": "2026-12-16",
    "read": true,
-   "content": "資料結構期末考試預計在12/21，下午3點10分舉行，考試範圍為第5.6.7章，請各位同學提早準備。",
+   "content": "因應115.12.25與116.01.01全國休假  接著學生返家需求 期末測驗經與同學討論後 訂於115.12.18舉行 ( 14:10-15:00自習  15:00 開始測驗 )",
    "links": [],
-   "teacher": "林世崧",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=405193#mainpage"
+   "teacher": "劉馨嵐",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407957#mainpage"
   },
   {
-   "id": "n406466-2026-11-23-1e3180a2",
-   "semester": "115-1",
-   "course": "人文通識︰影片中的歷史—近代以來的臺灣、中國與日本",
-   "ccode": "406466",
-   "title": "課程地點更動",
-   "postedDate": "2026-11-23",
-   "read": true,
-   "content": "本週11/24課程，請前往恩104參加校本課程期中交流分享會，會點名，請出席。",
-   "links": [],
-   "teacher": "劉傳暘",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=406466#mainpage"
-  },
-  {
-   "id": "n406266-2026-11-17-ce29ea40",
+   "id": "n406266-2026-12-15-c5d64213",
    "semester": "115-1",
    "course": "外文︰英文閱讀與聽講(二)",
    "ccode": "406266",
-   "title": "Vocabulary Quiz - Unit 5 12/2",
-   "postedDate": "2026-11-17",
+   "title": "Quiz Unit 5 Vocabulary - 12/30",
+   "postedDate": "2026-12-15",
    "read": true,
-   "content": "Dear All,\n\nThere will be a vocabulary quiz on December 2nd. You will need to know 1 to 28 in the vocabulary list.",
+   "content": "Dear All,\n\nThere will be a quiz on the vocabulary in Unit 5. It will cover everything.\n\nBest regards.",
    "links": [],
    "teacher": "林孟良",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
   },
   {
-   "id": "n406266-2026-11-17-8374c764",
+   "id": "n406266-2026-12-15-7c1826ff",
    "semester": "115-1",
    "course": "外文︰英文閱讀與聽講(二)",
    "ccode": "406266",
-   "title": "Extra Credit - 11/11",
-   "postedDate": "2026-11-17",
+   "title": "Final Exam - Monday 1/4",
+   "postedDate": "2026-12-15",
    "read": true,
-   "content": "Dear All,\n\nQuite a few of you turned in extra credit on November 11th on your own accord. I have recorded that you have done so, and will apply it to your final grade at the end of the semester. What you have turned in will be passed back to you on Wednesday.\n\nThose of you who needed to turn in extra credit will also have their work returned. This will show the change in their grade.",
+   "content": "Dear All,\n\nThe final exam is on Monday, January 4th. I will let you know the time and location when I am informed.\n\nBest regards.",
+   "links": [],
+   "teacher": "林孟良",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
+  },
+  {
+   "id": "n407958-2026-12-14-3dfbac68",
+   "semester": "115-1",
+   "course": "跨域社會︰休閒與生活",
+   "ccode": "407958",
+   "title": "教材上傳提醒",
+   "postedDate": "2026-12-14",
+   "read": true,
+   "content": "dear all,\n\n老師已經將本學期的教材檔案上傳，\n提醒各位同學本週五是這學期最後一次上課，\n必須要進行學期期末考，\n考試的範圍和參考題目也已經上傳，\n若同學有任何問題，請與老師聯繫。\n\n老師將於本週整理一些加分小作業給同學，\n會另外公告跟同學說明。\n\n週五見～",
+   "links": [],
+   "teacher": "陳欣怡",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407958#mainpage"
+  },
+  {
+   "id": "n406266-2026-12-14-4454c71a",
+   "semester": "115-1",
+   "course": "外文︰英文閱讀與聽講(二)",
+   "ccode": "406266",
+   "title": "LiveABC - TOEIC Exams",
+   "postedDate": "2026-12-14",
+   "read": true,
+   "content": "Dear All,\n\nTwo TOEIC exams have been created in LiveABC. You only need to do one. Do two if you want some extra credit. You have from 12/16 to 1/08 to complete one or both. If you have any problems logging in to LiveABC, please let me know.",
    "links": [],
    "teacher": "林孟良",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
   }
  ],
  "tasks": [
+  {
+   "id": "hw-405193-f09018c8",
+   "ccode": "405193",
+   "course": "資料結構",
+   "title": "第七章隨堂測驗",
+   "due": "2026-12-14T23:59",
+   "dueConfidence": "labelled",
+   "done": true,
+   "detail": "請在測驗卷上作答，拍照上傳。",
+   "semester": "115-1",
+   "source": "crawler",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=405193#homework"
+  },
   {
    "id": "hw-405193-148a37aa",
    "ccode": "405193",
@@ -331,6 +344,19 @@
    "semester": "115-1",
    "source": "crawler",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=407957#homework"
+  },
+  {
+   "id": "hw-407958-eabc078b",
+   "ccode": "407958",
+   "course": "跨域社會︰休閒與生活",
+   "title": "12/11課堂筆記拍照上傳",
+   "due": "2026-12-18T23:59",
+   "dueConfidence": "labelled",
+   "done": true,
+   "detail": "同學請將今天（12/11）的筆記拍照上傳",
+   "semester": "115-1",
+   "source": "crawler",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407958#homework"
   },
   {
    "id": "hw-407958-1a57c17e",
