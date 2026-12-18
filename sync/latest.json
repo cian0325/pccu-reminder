@@ -1,6 +1,6 @@
 {
  "source": "crawler",
- "generatedAt": "2026-12-18T00:32:49+08:00",
+ "generatedAt": "2026-12-19T00:15:40+08:00",
  "semester": "115-1",
  "schedule": [
   {
@@ -201,19 +201,6 @@
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
   },
   {
-   "id": "n407957-2026-12-16-36d51602",
-   "semester": "115-1",
-   "course": "跨域社會︰飲食、食安與健康",
-   "ccode": "407957",
-   "title": "期末測驗事宜",
-   "postedDate": "2026-12-16",
-   "read": true,
-   "content": "因應115.12.25與116.01.01全國休假  接著學生返家需求 期末測驗經與同學討論後 訂於115.12.18舉行 ( 14:10-15:00自習  15:00 開始測驗 )",
-   "links": [],
-   "teacher": "劉馨嵐",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407957#mainpage"
-  },
-  {
    "id": "n406266-2026-12-15-c5d64213",
    "semester": "115-1",
    "course": "外文︰英文閱讀與聽講(二)",
@@ -238,6 +225,19 @@
    "links": [],
    "teacher": "林孟良",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
+  },
+  {
+   "id": "n407958-2026-12-14-3dfbac68",
+   "semester": "115-1",
+   "course": "跨域社會︰休閒與生活",
+   "ccode": "407958",
+   "title": "教材上傳提醒",
+   "postedDate": "2026-12-14",
+   "read": true,
+   "content": "dear all,\n\n老師已經將本學期的教材檔案上傳，\n提醒各位同學本週五是這學期最後一次上課，\n必須要進行學期期末考，\n考試的範圍和參考題目也已經上傳，\n若同學有任何問題，請與老師聯繫。\n\n老師將於本週整理一些加分小作業給同學，\n會另外公告跟同學說明。\n\n週五見～",
+   "links": [],
+   "teacher": "陳欣怡",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407958#mainpage"
   }
  ],
  "tasks": [
