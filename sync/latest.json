@@ -1,6 +1,6 @@
 {
  "source": "crawler",
- "generatedAt": "2026-12-26T01:15:16+08:00",
+ "generatedAt": "2026-12-27T00:23:41+08:00",
  "semester": "115-1",
  "schedule": [
   {
@@ -175,6 +175,19 @@
  ],
  "notices": [
   {
+   "id": "n406466-2026-12-26-e2a4d8b8",
+   "semester": "115-1",
+   "course": "人文通識︰影片中的歷史—近代以來的臺灣、中國與日本",
+   "ccode": "406466",
+   "title": "期末考應讀論文與相關事項",
+   "postedDate": "2026-12-26",
+   "read": true,
+   "content": "本課程期末考將於12/29日舉行，請準時應考，缺考理由非符合本校考試請假規定者，不予補考。考試範圍包含下半學期觀賞之影片：無言的山丘；世紀行過：張學良傳。另應讀資料如下：\n1.論文：去殖民與再殖民的對抗\n2.二二八事件簡報",
+   "links": [],
+   "teacher": "劉傳暘",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=406466#mainpage"
+  },
+  {
    "id": "n405875-2026-12-23-0e111fd5",
    "semester": "115-1",
    "course": "數位系統實驗",
@@ -222,19 +235,6 @@
    "postedDate": "2026-12-17",
    "read": true,
    "content": "Dear All,\n\nThe final exam is on January 4th in 大恩 Room 413. The exam starts at 13:00 and ends at 14:30.\n\nIf you are unable to take the exam or miss the exam, you need to contact the 教務處綜合組 on the 10th floor of 大恩.\n\nThe exam will cover Units 1, 2, 5 and 6.\n\nBest regards.",
-   "links": [],
-   "teacher": "林孟良",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
-  },
-  {
-   "id": "n406266-2026-12-15-c5d64213",
-   "semester": "115-1",
-   "course": "外文︰英文閱讀與聽講(二)",
-   "ccode": "406266",
-   "title": "Quiz Unit 5 Vocabulary - 12/30",
-   "postedDate": "2026-12-15",
-   "read": true,
-   "content": "Dear All,\n\nThere will be a quiz on the vocabulary in Unit 5. It will cover everything.\n\nBest regards.",
    "links": [],
    "teacher": "林孟良",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
