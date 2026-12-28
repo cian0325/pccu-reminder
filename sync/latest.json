@@ -1,6 +1,6 @@
 {
  "source": "crawler",
- "generatedAt": "2026-12-28T00:59:14+08:00",
+ "generatedAt": "2026-12-29T04:50:50+08:00",
  "semester": "115-1",
  "schedule": [
   {
@@ -175,6 +175,32 @@
  ],
  "notices": [
   {
+   "id": "n407957-2026-12-28-031a4f7c",
+   "semester": "115-1",
+   "course": "跨域社會︰飲食、食安與健康",
+   "ccode": "407957",
+   "title": "期末考補考",
+   "postedDate": "2026-12-28",
+   "read": true,
+   "content": "1，12/30（三）上午10：10-11：30大功館201\n2，最高以70分計算",
+   "links": [],
+   "teacher": "劉馨嵐",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=407957#mainpage"
+  },
+  {
+   "id": "n405193-2026-12-28-924749f4",
+   "semester": "115-1",
+   "course": "資料結構",
+   "ccode": "405193",
+   "title": "期末學習成效評估問卷",
+   "postedDate": "2026-12-28",
+   "read": true,
+   "content": "請下載QRcode",
+   "links": [],
+   "teacher": "林世崧",
+   "url": "https://icas.pccu.edu.tw/cfp/?ccode=405193#mainpage"
+  },
+  {
    "id": "n406466-2026-12-26-e2a4d8b8",
    "semester": "115-1",
    "course": "人文通識︰影片中的歷史—近代以來的臺灣、中國與日本",
@@ -212,32 +238,6 @@
    "links": [],
    "teacher": "",
    "url": "https://icas.pccu.edu.tw/cfp/?ccode=405726#mainpage"
-  },
-  {
-   "id": "n405726-2026-12-17-7298c0db",
-   "semester": "115-1",
-   "course": "數位系統導論",
-   "ccode": "405726",
-   "title": "期末考試範圍及參考題目公告",
-   "postedDate": "2026-12-17",
-   "read": false,
-   "content": "各位同學好：\n\n期末考試的參考題目已上傳至課輔系統，請同學自行下載參閱，並提早準備。\n\n期末考試範圍：\n\n第 7 章：同步循序邏輯電路（全章）\n\n第 8 章：計數器與暫存器（至第 8.3 節，含第 8.3 節）\n\n請同學務必熟悉相關觀念、解題方法及計算過程，不得將 AI 生成的解答列印出來，於考試時直接照抄至答案卷上。\n\n請同學善用時間複習，提早做好期末考準備。",
-   "links": [],
-   "teacher": "林祐全",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=405726#mainpage"
-  },
-  {
-   "id": "n406266-2026-12-17-9edf786d",
-   "semester": "115-1",
-   "course": "外文︰英文閱讀與聽講(二)",
-   "ccode": "406266",
-   "title": "Final Exam 1/4 大恩 413 13:00 to 14:30",
-   "postedDate": "2026-12-17",
-   "read": true,
-   "content": "Dear All,\n\nThe final exam is on January 4th in 大恩 Room 413. The exam starts at 13:00 and ends at 14:30.\n\nIf you are unable to take the exam or miss the exam, you need to contact the 教務處綜合組 on the 10th floor of 大恩.\n\nThe exam will cover Units 1, 2, 5 and 6.\n\nBest regards.",
-   "links": [],
-   "teacher": "林孟良",
-   "url": "https://icas.pccu.edu.tw/cfp/?ccode=406266#mainpage"
   }
  ],
  "tasks": [
